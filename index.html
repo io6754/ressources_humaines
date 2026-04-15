@@ -1,0 +1,153 @@
+<!-- DIALLO OUMAROU
+    OUARI OUMAR
+    KONATE KALED
+    SAWADOGO ISSOUF
+    DRABO CAMILLE -->
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APP DE GESTION</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Graphique moderne -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <!-- BACKGROUND IMAGE -->
+    <div class="bg-image"></div>
+
+    <header class="header">
+      <h1>Gestion RH</h1>
+      <p>Gestion intelligente des ressources humaines</p>
+    </header>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="employees">Employés</button>
+      <button class="nav-btn" data-tab="conges">Congés</button>
+      <button class="nav-btn" data-tab="absences">Absences</button>
+      <button class="nav-btn" data-tab="performance">Performances</button>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section class="dashboard">
+        <div class="stat-card">
+          <h3>Total employés</h3>
+          <p id="totalEmployees">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Salaire moyen</h3>
+          <p id="avgSalary">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Absences</h3>
+          <p id="totalAbs">0</p>
+        </div>
+      </section>
+
+      <!-- EMPLOYES -->
+      <section id="employees" class="tab active">
+        <div class="card">
+          <h2>Ajouter Employé</h2>
+          <form id="employeeForm">
+            <input type="text" id="name" placeholder="Nom" />
+            <input type="text" id="position" placeholder="Poste" />
+            <input type="number" id="salary" placeholder="Salaire" />
+            <input type="date" id="hireDate" />
+            <div class="btn-group">
+              <button type="submit" class="btn primary">Ajouter</button>
+              <button type="button" id="resetBtn" class="btn">Annuler</button>
+            </div>
+          </form>
+          <p id="errorMsg"></p>
+        </div>
+
+        <div class="card">
+          <h2>Liste des employés</h2>
+          <input type="text" id="searchInput" placeholder="🔍 Rechercher..." />
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Poste</th>
+                <th>Salaire</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CONGES -->
+      <section id="conges" class="tab">
+        <div class="card">
+          <h2>Ajouter Congé</h2>
+          <form id="leaveForm">
+            <select id="leaveName"></select>
+            <input type="date" id="leaveStart" />
+            <input type="date" id="leaveEnd" />
+            <button class="btn primary">Ajouter congé</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Liste des congés</h2>
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Début</th>
+                <th>Fin</th>
+              </tr>
+            </thead>
+            <tbody id="leaveList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ABSENCES -->
+      <section id="absences" class="tab">
+        <div class="card">
+          <h2>Ajouter Absence</h2>
+          <form id="absenceForm">
+            <select id="absName"></select>
+            <input type="date" id="absDate" />
+            <button class="btn primary">Ajouter absence</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Liste des absences</h2>
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="absenceList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PERFORMANCE -->
+      <section id="performance" class="tab">
+        <div class="card">
+          <h2>Performance</h2>
+          <canvas id="chart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

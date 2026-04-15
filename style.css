@@ -1,0 +1,137 @@
+canvas{
+  margin-top:20px;
+  background:rgba(255,255,255,0.05);
+  border-radius:10px;
+  padding:10px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{ color:white; }
+
+.bg-image{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+              url(bg3.jpg);
+  background-size:cover;
+  background-position:center;
+}
+
+.header{
+  text-align:center;
+  padding:40px;
+  animation:fadeDown 1s ease;
+}
+
+.nav{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.nav-btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:#333;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active{ background:#007bff; }
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  transition:0.3s;
+}
+
+.card:hover{ transform:translateY(-5px); }
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+  border-radius:8px;
+  border:none;
+}
+
+.btn{
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.primary{ background:#007bff; color:white; }
+
+.modern-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 10px;
+  margin-top:15px;
+}
+
+.modern-table th{
+  text-align:left;
+  padding:12px;
+  color:#aaa;
+}
+
+.modern-table td{
+  padding:15px;
+  background:rgba(255,255,255,0.05);
+}
+
+.modern-table tr{ transition:0.3s; }
+
+.modern-table tr:hover td{ background:rgba(0,123,255,0.2); }
+
+.action-btn{ padding:5px 10px; margin:2px; border:none; border-radius:5px; cursor:pointer; }
+.edit{ background:orange; }
+.delete{ background:red; color:white; }
+
+.tab{ display:none; }
+.tab.active{ display:block; }
+
+@keyframes fadeDown{ from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);} }
+
+.dashboard{
+  display:flex;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.stat-card{
+  flex:1;
+  padding:20px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  text-align:center;
+  transition:0.3s;
+}
+
+.stat-card:hover{ transform:scale(1.05); }
+
+.stat-card h3{ font-size:14px; color:#ccc; }
+.stat-card p{ font-size:24px; font-weight:bold; }
